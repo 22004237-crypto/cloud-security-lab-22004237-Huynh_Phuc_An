@@ -18,3 +18,4 @@ h3{margin:0;font-size:15px;color:#13497b}
 ul{margin:8px 0 0;padding-left:18px}
 footer{text-align:center;color:#333333;font-size:13px;padding:8px 16px 24px}
 body{margin:0;background:#f3f6f9;color:#243447;font:15px/1.6 'Roboto',sans-serif}
+.btn{display:inline-block;background:#13497b;color:#fff;text-decoration:none;padding:9px 18px;border-radius:6px;font-weight:700}
