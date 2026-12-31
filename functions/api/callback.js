@@ -3,7 +3,7 @@ export async function onRequestGet({ request, env }) {
   const to = (path) => Response.redirect(url.origin + path, 302);
 
   // 1. Lấy mã GitHub gửi về
-  const code = url.searchParams.get(code);
+  const code = url.searchParams.get("code");
   if (!code) return to("/login.html?reason=oauth_cancelled");
 
   // 2. Đổi mã lấy access token
