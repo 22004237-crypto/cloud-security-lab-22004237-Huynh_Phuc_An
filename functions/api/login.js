@@ -1,6 +1,10 @@
 export async function onRequestGet({ request, env }) {
-  // TODO: tạo URL https://github.com/login/oauth/authorize
-  //       với client_id, redirect_uri (origin + /api/callback), scope
-  // TODO: trả về chuyển hướng 302 tới URL đó
-  return new Response("Chưa cài đặt", { status: 501 });
+  const origin = new URL(request.url).origin;   // địa chỉ web của bạn
+  const url = new URL("https://github.com/login/oauth/authorize");
+
+  url.searchParams.set("client_id",env.GITHUB_CLIENT_ID);
+  url.searchParams.set("redirect_uri", origin + "/api/callback");
+  url.searchParams.set("scope", "read:user");
+
+  return Response.redirect(url.toString(), 302);
 }
